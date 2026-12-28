@@ -1,0 +1,35 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up job
+        run: echo "Setting up CI/CD environment"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Verify backend files and lint syntax
+        run: |
+          node --check giftlink-backend/app.js
+          node --check giftlink-backend/models/db.js
+          node --check giftlink-backend/routes/giftRoutes.js
+          node --check giftlink-backend/routes/searchRoutes.js
+          node --check giftlink-backend/routes/authRoutes.js
+          node --check sentiment/index.js
+          echo "All JavaScript syntax checks passed"
+
+      - name: Complete job
+        run: echo "CI/CD workflow completed successfully"
